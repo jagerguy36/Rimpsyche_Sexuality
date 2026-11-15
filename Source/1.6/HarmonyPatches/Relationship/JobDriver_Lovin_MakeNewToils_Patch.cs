@@ -19,14 +19,17 @@ namespace Maux36.RimPsyche.Sexuality
                 {
                     //Both pawns run JobDriver_Lovin, so each adds its own side.
                     found = true;
-                    var pawn = __instance.pawn;
-                    var partner = (Pawn)__instance.job.GetTarget(___PartnerInd);
-                    toil.AddFinishAction(delegate
+                    if (__instance.job != null)
                     {
-                        var pawnPsyche = pawn.compPsyche();
-                        if (pawnPsyche?.Enabled != true || partner.compPsyche()?.Enabled != true) return;
-                        pawnPsyche.Sexuality.IncrementRelationshipWith(partner, 0.01f);
-                    });
+                        var pawn = __instance.pawn;
+                        var partner = (Pawn)__instance.job.GetTarget(___PartnerInd);
+                        toil.AddFinishAction(delegate
+                        {
+                            var pawnPsyche = pawn.compPsyche();
+                            if (pawnPsyche?.Enabled != true || partner.compPsyche()?.Enabled != true) return;
+                            pawnPsyche.Sexuality.IncrementRelationshipWith(partner, 0.01f);
+                        });
+                    }
                 }
                 yield return toil;
             }

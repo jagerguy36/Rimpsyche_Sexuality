@@ -12,7 +12,8 @@ namespace Maux36.RimPsyche.Sexuality.Rimpsyche_Intimacy_Compat
         {
             Log.Message("[Rimpsyche - Sexuality] Patching Intimacy");
             var harmony = new Harmony("rimworld.mod.Maux.RimPsyche.Sexuality.Intimacy");
-            harmony.PatchAll(Assembly.GetExecutingAssembly());
+            harmony.PatchAllUncategorized(Assembly.GetExecutingAssembly());
+            if (!Rimpsyche.RelationshipModuleLoaded) harmony.PatchCategory("RPS_No_RPR");
         }
     }
 }

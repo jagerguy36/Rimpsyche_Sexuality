@@ -4,6 +4,8 @@ using Verse;
 
 namespace Maux36.RimPsyche.Sexuality.Rimpsyche_Intimacy_Compat
 {
+    //Relationship's Intimacy compat does the same gain (plus its own work) when that module is loaded.
+    [HarmonyPatchCategory("RPS_No_RPR")]
     [HarmonyPatch(typeof(SexUtilities), nameof(SexUtilities.ApplyLovinThoughts))]
     public static class SexUtilities_ApplyLovinThoughts_Patch
     {

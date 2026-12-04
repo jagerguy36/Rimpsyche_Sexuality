@@ -292,7 +292,7 @@ namespace Maux36.RimPsyche.Sexuality
 
             //Prevent recently rebuffed pawns from trying again
             //Relationship Moudle will implement its own method to block interaction.
-            if (!Rimpsyche.RelationshipModuleLoaded && initPsyche.Sexuality.GetLatestRebuffImpact(recipient) < initPsyche.Evaluate(CanOvercomeRebuffValue))
+            if (!Rimpsyche.RelationshipModuleLoaded && initPsyche.Sexuality.NursingRebuffedMemory(recipient))
             {
                 __result = 0f;
                 return;
@@ -324,16 +324,6 @@ namespace Maux36.RimPsyche.Sexuality
                 pReciAttraction = 0.5f;
             __result *= Mathf.Clamp01(4f * (pReciAttraction + initPsyche.Evaluate(OrientationSensitivityOffset))); // y = 4*(x + C)
         }
-        public static RimpsycheFormula CanOvercomeRebuffValue = new(
-            "CanOvercomeRebuffValue",
-            (tracker) =>
-            {
-                var confidence = tracker.GetPersonality(PersonalityDefOf.Rimpsyche_Confidence);
-                var passion = tracker.GetPersonality(PersonalityDefOf.Rimpsyche_Passion);
-                return -3f - 2f * confidence - passion;
-            },
-            RimpsycheFormulaManager.FormulaIdDict
-        );
         public static RimpsycheFormula CompeteForLoveFactor = new(
             "CompeteForLoveFactor",
             (tracker) =>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Rimpsyche_Sexuality.csproj" />
+  <Project Path="Mods/Rimpsyche_Intimacy_Compat/Rimpsyche_Intimacy_Compat.csproj" />
+  <Project Path="Mods/Rimpsyche_RJW_Compat/Rimpsyche_RJW_Compat.csproj" />
+  <Project Path="Mods/RPS_ROR_Compat/RPS_ROR_Compat.csproj" />
+  <Project Path="Mods/RPS_VRE_Compat/RPS_VRE_Compat.csproj" />
+</Solution>

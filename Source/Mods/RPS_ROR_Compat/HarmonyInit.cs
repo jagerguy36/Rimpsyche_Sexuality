@@ -11,7 +11,8 @@ namespace Maux36.RimPsyche.Sexuality.RPS_ROR_Compat
         {
             Log.Message("[Rimpsyche - Sexuality] Patching Romance on the Rim");
             var harmony = new Harmony("rimworld.mod.Maux.RimPsyche.Sexuality.ROR");
-            harmony.PatchAll(Assembly.GetExecutingAssembly());
+            harmony.PatchAllUncategorized(Assembly.GetExecutingAssembly());
+            if (!Rimpsyche.RelationshipModuleLoaded) harmony.PatchCategory("RPS_No_RPR");
         }
     }
 }

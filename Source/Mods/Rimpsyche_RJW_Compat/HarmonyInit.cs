@@ -13,7 +13,8 @@ namespace Maux36.RimPsyche.Sexuality.Rimpsyche_RJW_Compat
         {
             Log.Message("[Rimpsyche - Sexuality] Patching RJW");
             Harmony harmony = new Harmony("rimworld.mod.Maux.RimPsyche.Sexuality.RJW");
-            harmony.PatchAll(Assembly.GetExecutingAssembly());
+            harmony.PatchAllUncategorized(Assembly.GetExecutingAssembly());
+            if (!Rimpsyche.RelationshipModuleLoaded) harmony.PatchCategory("RPS_No_RPR");
             LongEventHandler.QueueLongEvent(()=>DelayedUnpatch(harmony), "RPS_RJW_Unpatching", false, null);
         }
         static void DelayedUnpatch(Harmony harmony)

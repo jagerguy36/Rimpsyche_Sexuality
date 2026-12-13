@@ -17,7 +17,7 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\..\..\Mods\RPS_ROR\1.6\Assemblies\</OutputPath>
+    <OutputPath>..\..\..\..\Mods\RPS_ROR\1.6\Assemblies\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -32,7 +32,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony, Version=2.4.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\1.6\packages\Lib.Harmony.2.4.2\lib\net48\0Harmony.dll</HintPath>
+      <HintPath>..\..\packages\Lib.Harmony.2.4.2\lib\net48\0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
@@ -40,11 +40,11 @@
       <Private>False</Private>
     </Reference>
     <Reference Include="RimPsyche">
-      <HintPath>..\..\..\..\DEV_RimPsyche\1.6\Assemblies\RimPsyche.dll</HintPath>
+      <HintPath>..\..\..\..\..\DEV_RimPsyche\1.6\Assemblies\RimPsyche.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="RomanceOnTheRim">
-      <HintPath>..\..\..\..\..\..\..\workshop\content\294100\2654432921\1.6\Assemblies\RomanceOnTheRim.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\..\..\workshop\content\294100\2654432921\1.6\Assemblies\RomanceOnTheRim.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="System" />

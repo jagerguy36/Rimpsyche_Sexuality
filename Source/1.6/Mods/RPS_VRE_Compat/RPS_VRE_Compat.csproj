@@ -4,21 +4,20 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{57B2C41C-4E1E-4B8E-A65D-F3CAAC7812C9}</ProjectGuid>
+    <ProjectGuid>{ED11BD44-E157-4258-A47B-5C84DD69C88D}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Maux36.RimPsyche.Sexuality.Rimpsyche_Intimacy_Compat</RootNamespace>
-    <AssemblyName>Rimpsyche_Intimacy_Compat</AssemblyName>
+    <RootNamespace>Maux36.RimPsyche.Sexuality.RPS_VRE_Compat</RootNamespace>
+    <AssemblyName>RPS_VRE_Compat</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
-    <LangVersion>12.0</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\..\..\Mods\Intimacy\1.6\Assemblies\</OutputPath>
+    <OutputPath>..\..\..\..\Mods\RPS_VRE\1.6\Assemblies\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -33,19 +32,15 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony, Version=2.4.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\1.6\packages\Lib.Harmony.2.4.2\lib\net48\0Harmony.dll</HintPath>
+      <HintPath>..\..\packages\Lib.Harmony.2.4.2\lib\net48\0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
       <HintPath>C:\SourceRepo\Rimworld1.6\lib\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="LoveyDoveySexWithEuterpe">
-      <HintPath>..\..\..\..\..\..\..\..\..\SourceRepo\Intimacy1.6\LoveyDoveySexWithEuterpe.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="RimPsyche">
-      <HintPath>..\..\..\..\DEV_RimPsyche\1.6\Assemblies\RimPsyche.dll</HintPath>
+      <HintPath>..\..\..\..\..\DEV_RimPsyche\1.6\Assemblies\RimPsyche.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="System" />
@@ -60,25 +55,19 @@
       <HintPath>C:\SourceRepo\Rimworld1.6\lib\UnityEngine.CoreModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="VREAndroids">
+      <HintPath>..\..\..\..\..\..\..\..\workshop\content\294100\2975771801\1.6\Assemblies\VREAndroids.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="HarmonyInit.cs" />
-    <Compile Include="Orientation\CommonChecks_AreMutuallyAttracted_Patch.cs" />
-    <Compile Include="Orientation\SexUtilities_SexDisposition_Patch.cs" />
+    <Compile Include="AgeCheck\Rimpsyche_Utility_GetPawnAge_Patch.cs" />
+    <Compile Include="VRE_HarmonyInit.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Relationship\SexUtilities_ApplyLovinThoughts_Patch.cs" />
-    <Compile Include="SexDrive\InteractionWorker_Seduce_Patch.cs" />
-    <Compile Include="SexDrive\RimpsycheIntimacySexdriveStatPart.cs" />
+    <Compile Include="SexualitySuppression\SexualityTracker_CheckSexualitySuppressed_Patch.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\1.6\Rimpsyche_Sexuality.csproj">
-      <Project>{edc289fa-7926-4de1-9a41-54b168e50028}</Project>
-      <Name>Rimpsyche_Sexuality</Name>
-      <Private>False</Private>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

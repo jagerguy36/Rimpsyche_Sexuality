@@ -23,10 +23,9 @@ namespace Maux36.RimPsyche.Sexuality.RPS_ROR_Compat
             if (!__instance.Interacted) return;
             var pawnPsyche = ___Initiator.compPsyche();
             var partnerPsyche = ___Recipient.compPsyche();
-            if (pawnPsyche?.Enabled != true || partnerPsyche?.Enabled != true) return;
             float amount = 0.02f * Mathf.Clamp01((float)(Find.TickManager.TicksGame - ___StartInteractionTick) / (float)GetInteractionDuration(__instance));
-            pawnPsyche.Sexuality.IncrementRelationshipWith(___Recipient, amount);
-            partnerPsyche.Sexuality.IncrementRelationshipWith(___Initiator, amount);
+            if (pawnPsyche?.Enabled == true) pawnPsyche.Sexuality.IncrementRelationshipWith(___Recipient, amount);
+            if (partnerPsyche?.Enabled == true) partnerPsyche.Sexuality.IncrementRelationshipWith(___Initiator, amount);
         }
     }
 
@@ -45,10 +44,9 @@ namespace Maux36.RimPsyche.Sexuality.RPS_ROR_Compat
             if (!__instance.Interacted) return;
             var pawnPsyche = ___Initiator.compPsyche();
             var partnerPsyche = ___Recipient.compPsyche();
-            if (pawnPsyche?.Enabled != true || partnerPsyche?.Enabled != true) return;
             float amount = 0.02f * GetRomanceNeedGainFromInteraction(__instance);
-            pawnPsyche.Sexuality.IncrementRelationshipWith(___Recipient, amount);
-            partnerPsyche.Sexuality.IncrementRelationshipWith(___Initiator, amount);
+            if (pawnPsyche?.Enabled == true) pawnPsyche.Sexuality.IncrementRelationshipWith(___Recipient, amount);
+            if (partnerPsyche?.Enabled == true) partnerPsyche.Sexuality.IncrementRelationshipWith(___Initiator, amount);
         }
     }
 }

@@ -26,8 +26,7 @@ namespace Maux36.RimPsyche.Sexuality
                         toil.AddFinishAction(delegate
                         {
                             var pawnPsyche = pawn.compPsyche();
-                            if (pawnPsyche?.Enabled != true || partner.compPsyche()?.Enabled != true) return;
-                            pawnPsyche.Sexuality.IncrementRelationshipWith(partner, 0.01f);
+                            if (pawnPsyche?.Enabled == true) pawnPsyche.Sexuality.IncrementRelationshipWith(partner, 0.01f);
                         });
                     }
                 }

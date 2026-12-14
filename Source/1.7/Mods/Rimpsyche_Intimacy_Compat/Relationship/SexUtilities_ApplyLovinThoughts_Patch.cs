@@ -13,8 +13,7 @@ namespace Maux36.RimPsyche.Sexuality.Rimpsyche_Intimacy_Compat
         {
             //Both pawns' JobDriver_Sex call this, so each adds its own side.
             var pawnPsyche = pawn.compPsyche();
-            if (pawnPsyche?.Enabled == true && partner.compPsyche()?.Enabled == true)
-                pawnPsyche.Sexuality.IncrementRelationshipWith(partner, 0.01f);
+            if (pawnPsyche?.Enabled == true) pawnPsyche.Sexuality.IncrementRelationshipWith(partner, 0.01f);
         }
     }
 }

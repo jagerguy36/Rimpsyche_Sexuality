@@ -4,36 +4,35 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{CCC88D4C-B2B8-41AF-81F1-FB4F8293C364}</ProjectGuid>
+    <ProjectGuid>{92E2E6D1-9520-4667-A5E8-8A4CE2BD1059}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Maux36.RimPsyche.Sexuality.Rimpsyche_RJW_Compat</RootNamespace>
-    <AssemblyName>Rimpsyche_RJW_Compat</AssemblyName>
+    <RootNamespace>Maux36.RimPsyche.Sexuality.RPS_ROR_Compat</RootNamespace>
+    <AssemblyName>RPS_ROR_Compat</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
-    <LangVersion>12.0</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\..\..\Mods\RJW\1.6\Assemblies\</OutputPath>
+    <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+    <DebugType>embedded</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
+    <OutputPath>..\..\..\..\Mods\RPS_ROR\1.6\Assemblies\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony, Version=2.4.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\..\1.6\packages\Lib.Harmony.2.4.2\lib\net48\0Harmony.dll</HintPath>
+      <HintPath>..\..\packages\Lib.Harmony.2.4.2\lib\net48\0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
@@ -41,15 +40,11 @@
       <Private>False</Private>
     </Reference>
     <Reference Include="RimPsyche">
-      <HintPath>..\..\..\..\DEV_RimPsyche\1.6\Assemblies\RimPsyche.dll</HintPath>
+      <HintPath>..\..\..\..\..\DEV_RimPsyche\1.6\Assemblies\RimPsyche.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Rimpsyche_Sexuality">
-      <HintPath>..\..\..\1.6\Assemblies\Rimpsyche_Sexuality.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="RJW">
-      <HintPath>..\..\..\..\DEV_rjw\1.6\Assemblies\RJW.dll</HintPath>
+    <Reference Include="RomanceOnTheRim">
+      <HintPath>..\..\..\..\..\..\..\..\workshop\content\294100\2654432921\1.6\Assemblies\RomanceOnTheRim.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="System" />
@@ -67,22 +62,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="HarmonyInit.cs" />
-    <Compile Include="Orientation\CompRJW_UpdateOrientation_Patch.cs" />
-    <Compile Include="Orientation\Pawn_SexualityTracker_Notify_LifestageChanged_Patch.cs" />
-    <Compile Include="Orientation\Pawn_SexualityTracker_AssignSexuality_Patch.cs" />
-    <Compile Include="Orientation\PsycheEditPopup_PostClose_Patch.cs" />
-    <Compile Include="Orientation\SexualityTracker_DirtyTraitCache_Patch.cs" />
-    <Compile Include="Orientation\SexualityTracker_InjectData_Patch.cs" />
-    <Compile Include="PreferenceModule\P_HumanToBodyType_Patch.cs" />
-    <Compile Include="PreferenceModule\R_Relationship_WhenNotInRelationship_Patch.cs" />
-    <Compile Include="Preference\OrientationUtility_CheckPreference_Patch.cs" />
-    <Compile Include="PreferenceModule\R_Homewrecking_WhenHomewrecking_Patch.cs" />
-    <Compile Include="Preference\OrientationUtility_PreferenceFactor_Patch.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="PsycheInteraction\xxx_can_rape_Patch.cs" />
-    <Compile Include="Relationship\AfterSexUtility_FinalizeThought_Patch.cs" />
-    <Compile Include="SexChange\GenderHelper_ChangeSex_Patch.cs" />
-    <Compile Include="SexDrive\RimpsycheRJWSexdriveStatPart.cs" />
+    <Compile Include="RomanticInteractions\LordJob_RomanticInteraction_Patch.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

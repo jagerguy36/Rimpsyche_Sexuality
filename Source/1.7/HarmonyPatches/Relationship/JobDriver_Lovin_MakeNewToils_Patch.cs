@@ -19,7 +19,7 @@ namespace Maux36.RimPsyche.Sexuality
                 {
                     //Both pawns run JobDriver_Lovin, so each adds its own side.
                     found = true;
-                    if (__instance.job != null)
+                    if (!__instance.ended)
                     {
                         var pawn = __instance.pawn;
                         var partner = (Pawn)__instance.job.GetTarget(___PartnerInd);

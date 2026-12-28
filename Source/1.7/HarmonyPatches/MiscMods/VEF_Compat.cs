@@ -29,31 +29,18 @@ namespace Maux36.RimPsyche.Sexuality
 
             public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var geneExtensionType = AccessTools.TypeByName("VEF.Genes.GeneExtension");
-                var forceFemaleField = AccessTools.Field(geneExtensionType, "forceFemale");
-                var forceMaleField = AccessTools.Field(geneExtensionType, "forceMale");
-
+                var genderField = AccessTools.Field(typeof(Pawn), nameof(Pawn.gender));
                 var methodForceGender = AccessTools.Method(typeof(VEF_ApplyGeneEffects_Patch), nameof(ForceGender));
-                if (geneExtensionType == null || forceFemaleField == null || forceMaleField==null)
-                {
-                    Log.Error($"[Rimpsyche - Sexuality] Rimpsyche failed to patch VRE.Genes.GeneUtils.ApplyGeneEffect");
-                    foreach (var code in instructions) yield return code;
-                    yield break;
-                }
-                var codes = instructions.ToList();
                 bool patched = false;
-                for (int i = 0; i < codes.Count; i++)
+                foreach (var code in instructions)
                 {
-                    if (i>5 && codes[i-5].opcode == OpCodes.Ldfld)
+                    if (code.StoresField(genderField))
                     {
-                        if ((codes[i - 5].OperandIs(forceFemaleField) || codes[i - 5].OperandIs(forceMaleField)) && codes[i].opcode == OpCodes.Stfld)
-                        {
-                            yield return new CodeInstruction(OpCodes.Call, methodForceGender);
-                            patched = true;
-                            continue;
-                        }
+                        yield return new CodeInstruction(OpCodes.Call, methodForceGender);
+                        patched = true;
+                        continue;
                     }
-                    yield return codes[i];
+                    yield return code;
                 }
                 if (!patched)
                     Log.Error("[Rimpsyche - Sexuality] Rimpsyche failed to patch VEF.Genes.GeneUtils.ApplyGeneEffects (pattern not found)");
